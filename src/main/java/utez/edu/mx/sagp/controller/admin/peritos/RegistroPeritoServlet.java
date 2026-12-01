@@ -20,7 +20,7 @@ public class RegistroPeritoServlet extends HttpServlet {
 
     private static final long serialVersionUID = 1L;
 
-    private final utez.edu.mx.sagp.service.peritos.PeritoService peritoService = new utez.edu.mx.sagp.service.peritos.PeritoService();
+    private final utez.edu.mx.sagp.service.admin.peritos.PeritoService peritoService = new utez.edu.mx.sagp.service.admin.peritos.PeritoService();
 
     @Override
     protected void doGet(

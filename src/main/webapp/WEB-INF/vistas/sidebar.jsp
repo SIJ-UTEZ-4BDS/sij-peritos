@@ -12,10 +12,13 @@
             : etiquetaUsuario.substring(0, Math.min(2, etiquetaUsuario.length())).toUpperCase();
 %>
 
-<aside class="menu d-flex flex-column border-end" style="width:250px; height: 100vh; position: sticky; top: 0; background-color: #4A5D45">
+<aside class="menu d-flex flex-column border-end"
+       style="width:250px; min-height:100vh; position:sticky; top:0; background-color: var(--primario, #4A5D45) !important; color: #FAF9F6 !important;">
 
     <div class="m-2 text-center">
-        <img src="${pageContext.request.contextPath}/assets/img/logo.png" alt="Gobierno de Morelos" style="max-width: 100%; height: auto;">
+        <img src="${not empty applicationScope.temaLogoUrl ? applicationScope.temaLogoUrl : pageContext.request.contextPath.concat('/img/logo.png')}"
+             alt="Logotipo institucional"
+             style="max-width: 100%; height: auto;">
     </div>
 
     <p class="texto-dorado fw-bold px-3 mb-3" style="font-size: 0.75rem; letter-spacing: 0.5px;">ADMINISTRACIÓN</p>

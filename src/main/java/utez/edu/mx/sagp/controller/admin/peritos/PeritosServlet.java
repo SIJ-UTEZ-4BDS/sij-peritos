@@ -20,8 +20,8 @@ public class PeritosServlet extends HttpServlet {
 
     private static final long serialVersionUID = 1L;
 
-    private final utez.edu.mx.sagp.service.peritos.PeritoService peritoService = new utez.edu.mx.sagp.service.peritos.PeritoService();
-
+    private final utez.edu.mx.sagp.service.admin.peritos.PeritoService peritoService =
+            new utez.edu.mx.sagp.service.admin.peritos.PeritoService();
     // =====================================================
     // MOSTRAR DIRECTORIO DE PERITOS
     // =====================================================

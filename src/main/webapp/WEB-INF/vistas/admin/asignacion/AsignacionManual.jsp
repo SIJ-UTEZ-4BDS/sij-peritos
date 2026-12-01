@@ -27,8 +27,8 @@
 
         <div class="p-5 flex-grow-1">
             <small class="texto-verde fw-bold" style="font-size: 0.75rem; letter-spacing: 0.5px;">ADMINISTRACIÓN / ASIGNACIÓN MANUAL</small>
-            <h2 class="fw-bold text-dark mt-2 mb-1">Asignación y reasignación manual</h2>
-            <p class="texto-muted mb-4">Gestiona solicitudes de audiencias y elige un perito activo compatible.</p>
+            <h2 class="texto-verde mt-2 mb-1">Asignación y reasignación manual</h2>
+            <p class="texto-dorado mb-4">Gestiona solicitudes de audiencias y elige un perito activo compatible.</p>
 
             <c:if test="${not empty mensaje}">
                 <div class="alert alert-success mb-3">${mensaje}</div>

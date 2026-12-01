@@ -1,6 +1,7 @@
 /* =========================================
    COLORES PRIMARIO Y SECUNDARIO
 ========================================= */
+
 :root {
     --primario: #4A5D45;
     --secundario: #B89758;
@@ -24,21 +25,20 @@ body { color: var(--muted); }
 .texto-sagp { color: var(--primario); }
 
 /* =========================================
-   ENLACES DEL MENÚ LATERAL (Fondo Verde)
+   ENLACES DEL MENÚ LATERAL (Fondo Primario)
 ========================================= */
 .enlace-menu {
-    color: var(--fondo-secundario) !important;
-    opacity: 0.75;
-    transition: all 0.3s ease;
+    color: #F5F2EB !important;
+    opacity: 0.9;
+    transition: all 0.25s ease;
     text-decoration: none;
 }
 .enlace-menu:hover {
-    color: var(--secundario) !important;
+    color: var(--secundario, #B89758) !important;
     opacity: 1;
 }
-
 /* =========================================
-   BOTONES (Transición a Dorado)
+   BOTONES (Transición a Secundario)
 ========================================= */
 .btn-primario,
 .btn-primario-solido {
@@ -81,24 +81,22 @@ body { color: var(--muted); }
 /* =========================================
    COMPONENTES PERSONALIZADOS
 ========================================= */
-/* Menú activo en el sidebar */
 .menu {
-    background-color: var(--fondo-primario);
-    color: var(--primario) !important;
+    background-color: var(--primario, #4A5D45) !important;
+    color: var(--fondo-secundario, #FAF9F6) !important;
     font-weight: bold;
-    border-left: 4px solid var(--primario);
+    border-right: 1px solid rgba(255, 255, 255, 0.12);
 }
-
 .menu-activo {
-    background-color: #E8F3ED;
-    color: var(--primario) !important;
-    border: 1px solid var(--primario);
-    border-left: 4px solid var(--primario);
-    border-radius: 4px;
-    font-weight: bold;
-}
+     background-color: rgba(255, 255, 255, 0.18) !important;
+     color: #FFFFFF !important;
+     border: 1px solid var(--secundario, #B89758);
+     border-left: 4px solid var(--secundario, #B89758);
+     border-radius: 4px;
+     font-weight: bold;
+ }
 
-/* Círculo de las iniciales (AM) */
+/* Círculo de las iniciales */
 .circulo-iniciales {
     width: 35px;
     height: 35px;
@@ -106,7 +104,7 @@ body { color: var(--muted); }
     color: var(--primario);
     font-size: 0.8rem;
     font-weight: bold;
-    border: 1px solid var(--primario);
+    border: 1px solid var(--secundario);
 }
 
 /* Alertas */
@@ -217,7 +215,7 @@ body { color: var(--muted); }
    VISTAS DE AUTENTICACIÓN (Login, Recuperar, Bloqueado)
 ========================================= */
 .auth-brand-panel {
-    background-color: #384934;
+    background-color: var(--primario);
     color: var(--fondo-primario);
     padding: 3.5rem 3rem;
     display: flex;

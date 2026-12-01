@@ -1,7 +1,7 @@
 
-package utez.edu.mx.sagp.dao.peritos;
+package utez.edu.mx.sagp.dao.admin.peritos;
 
-import utez.edu.mx.sagp.config.ConexionOracle;
+import utez.edu.mx.sagp.utils.ConexionDB;
 import utez.edu.mx.sagp.model.peritos.EspecialidadPerito;
 import utez.edu.mx.sagp.model.peritos.Perito;
 
@@ -115,7 +115,7 @@ public class PeritoDao {
 
         Map<String, Perito> resultado = new LinkedHashMap<>();
 
-        try (Connection conexion = ConexionOracle.getConnection();
+        try (Connection conexion = ConexionDB.getConnection();
              PreparedStatement ps = conexion.prepareStatement(sql)) {
 
             if (filtro != null) {
@@ -245,7 +245,7 @@ public class PeritoDao {
 
         List<Map<String, Object>> materias = new ArrayList<>();
 
-        try (Connection conexion = ConexionOracle.getConnection();
+        try (Connection conexion = ConexionDB.getConnection();
              PreparedStatement ps = conexion.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
 
@@ -290,7 +290,7 @@ public class PeritoDao {
         List<Map<String, Object>> especialidades =
                 new ArrayList<>();
 
-        try (Connection conexion = ConexionOracle.getConnection();
+        try (Connection conexion = ConexionDB.getConnection();
              PreparedStatement ps = conexion.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
 
@@ -340,7 +340,7 @@ public class PeritoDao {
 
         List<Map<String, Object>> municipios = new ArrayList<>();
 
-        try (Connection conexion = ConexionOracle.getConnection();
+        try (Connection conexion = ConexionDB.getConnection();
              PreparedStatement ps = conexion.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
 
@@ -401,7 +401,7 @@ public class PeritoDao {
                         "NOMBRE, APELLIDOS, TELEFONO, FECHA_BAJA" +
                         ") VALUES (?, ?, ?, ?, ?, 0, ?, ?, ?, NULL)";
 
-        try (Connection conexion = ConexionOracle.getConnection()) {
+        try (Connection conexion = ConexionDB.getConnection()) {
 
             boolean autoCommit = conexion.getAutoCommit();
             conexion.setAutoCommit(false);
@@ -510,7 +510,7 @@ public class PeritoDao {
                         "SELECT ID_USUARIO FROM PERITOS WHERE ID_PERITO = ?" +
                         ")";
 
-        try (Connection conexion = ConexionOracle.getConnection()) {
+        try (Connection conexion = ConexionDB.getConnection()) {
 
             boolean autoCommit = conexion.getAutoCommit();
             conexion.setAutoCommit(false);
@@ -619,7 +619,7 @@ public class PeritoDao {
                             "WHERE ID_PERITO = ?";
         }
 
-        try (Connection conexion = ConexionOracle.getConnection();
+        try (Connection conexion = ConexionDB.getConnection();
              PreparedStatement ps = conexion.prepareStatement(sql)) {
 
             ps.setLong(1, Long.parseLong(id));
@@ -644,7 +644,7 @@ public class PeritoDao {
             return false;
         }
 
-        try (Connection conexion = ConexionOracle.getConnection()) {
+        try (Connection conexion = ConexionDB.getConnection()) {
 
             boolean autoCommit = conexion.getAutoCommit();
             conexion.setAutoCommit(false);
